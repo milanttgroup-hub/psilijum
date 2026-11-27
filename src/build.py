@@ -11,7 +11,7 @@ e = html.escape
 
 # ------------------------------------------------------------------ RECEPTI
 RECEPTI = [
- dict(slug='hleb-bez-brasna-sa-psilijumom', cover='cover-hleb', naslov='Hleb bez brašna sa psilijumom',
+ dict(slug='hleb-bez-brasna-sa-psilijumom', cover='foto-hleb', naslov='Hleb bez brašna sa psilijumom',
       opis='Hrskav hleb od ovsa i semenki koji drži oblik zahvaljujući psilijumu – bez brašna i bez kvasca.',
       tagovi=['bez brašna','bez kvasca','vlakna'], priprema='10 min + noć', pecenje='50 min', ukupno='PT11H', porcije='1 vekna (oko 12 kriški)', tezina='Lako',
       sastojci=['100 g ovsenih pahuljica','100 g suncokreta','50 g susama','50 g lanenog semena','4 kašike psilijum ljuspica','1 kašika maslinovog ulja','1 kašičica meda','300 ml vode','2 kašičice praška za pecivo','1 kašičica soli ili po ukusu'],
@@ -115,6 +115,13 @@ section{padding:84px 0}
 .badges li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600;color:var(--green-d)}
 .badges b{color:var(--green)}
 .hero figure{margin:0;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(70,55,25,.45)}
+.hero-photo{position:relative;padding:0;min-height:clamp(560px,50vw,760px);display:flex;align-items:center;overflow:hidden;background:#f3efe7}
+.hero-photo .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.hero-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(250,247,240,.94) 0%,rgba(250,247,240,.82) 34%,rgba(250,247,240,.25) 52%,rgba(250,247,240,0) 62%)}
+.hero-photo .wrap{position:relative;z-index:2;display:block;width:100%}
+.htxt{max-width:540px;padding:40px 0}
+.hero-photo .badges li{background:rgba(255,255,255,.9)}
+@media (max-width:880px){.hero.hero-photo{display:block;min-height:0;padding:0}.hero-photo .hbg{position:relative;height:auto;aspect-ratio:16/10;object-position:78% 50%}.hero-photo::before{display:none}.htxt{padding:26px 0 34px}}
 @media (max-width:880px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:30px}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 @media (max-width:880px){.grid2{grid-template-columns:1fr;gap:28px}section{padding:64px 0}}
@@ -213,7 +220,7 @@ footer a{color:var(--green-d)}
 
 LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#23421a"/><path d="M24 39V15" stroke="#8cbf5f" stroke-width="2.4" stroke-linecap="round"/>' + ''.join(f'<ellipse cx="{24+(3 if i%2 else -3)}" cy="{14+i*3.2:.1f}" rx="3.4" ry="2.2" fill="#e4d4b4"/>' for i in range(7)) + '<path d="M24 39c-6-3-10-8-11-14 5 2 9 6 11 14zM24 39c6-3 10-8 11-14-5 2-9 6-11 14z" fill="#8cbf5f"/></svg>'
 
-def head(title, desc, canonical, depth, extra_ld, og_img='img/hero-og.jpg'):
+def head(title, desc, canonical, depth, extra_ld, og_img='img/foto-hero-og.jpg'):
     return f'''<!doctype html>
 <html lang="sr-Latn">
 <head>
@@ -254,7 +261,7 @@ def head(title, desc, canonical, depth, extra_ld, og_img='img/hero-og.jpg'):
 def foot(depth):
     return f'''<footer><div class="wrap">
  <p><b>Psilijum.rs</b> – sve o psilijumu, vlaknima i receptima. Proizvod: Beyond organski psilijum (ljuspice), poreklom iz Indije. Kupovina na <a href="https://beyond.rs/" rel="noopener">beyond.rs</a>.</p>
- <p>Informacije na sajtu su opšteg karaktera i ne zamenjuju savet lekara ili nutricioniste. Ilustracije: Psilijum.rs. Fotografija pakovanja: Beyond.</p>
+ <p>Informacije na sajtu su opšteg karaktera i ne zamenjuju savet lekara ili nutricioniste. Fotografije na naslovnoj i u receptu za hleb su AI ilustracije za demo; ostale ilustracije: Psilijum.rs. Fotografija pakovanja: Beyond.</p>
  <p>© 2026 Psilijum.rs · demo verzija</p>
 </div></footer>
 <script>document.querySelectorAll('.mob nav a').forEach(function(a){{a.addEventListener('click',function(){{a.closest('details').open=false}})}});
@@ -319,15 +326,17 @@ def index():
     revs=''.join(f'''<figure class="rv"><span class="dm">PRIMER</span><div class="st" aria-label="Ocena 5 od 5">★★★★★</div><blockquote>{e(t)}</blockquote><figcaption>{e(n)}<span>{e(k)}</span></figcaption></figure>''' for n,k,t in RECENZIJE)
     faqs=''.join(f'<details{" open" if i==0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i,(q,a) in enumerate(FAQ))
     body=f'''<main>
-<section class="hero"><div class="wrap">
- <div>
+<section class="hero hero-photo">
+ <img class="hbg" src="img/foto-hero-1672.webp" srcset="img/foto-hero-800.webp 800w, img/foto-hero-1280.webp 1280w, img/foto-hero-1672.webp 1672w" sizes="100vw" width="1672" height="941" alt="Beyond organski psilijum u ljuspicama na drvenoj podlozi, uz činiju ljuspica, drvenu kašiku i čašu vode" fetchpriority="high">
+ <div class="wrap">
+ <div class="htxt">
   <span class="kick">Organski · Bez glutena · Keto</span>
   <h1>Psilijum – <em>prirodna vlakna</em> za lako varenje i hleb koji drži oblik</h1>
   <p class="lede">Ljuspice semena indijske bokvice sa 87,8 g biljnih vlakana na 100 g. Kašičica u čaši vode ujutru ili „tajni sastojak“ u bezglutenskom i keto pečenju.</p>
   <div class="acts"><a class="btn btn-g" href="#recepti">Pogledajte recepte</a><a class="btn btn-l" href="#o-psilijumu">Sve o psilijumu</a></div>
   <ul class="badges"><li><b>87,8 g</b> vlakana / 100 g</li><li>Samo <b>2,5 g</b> UH</li><li>Organski, poreklo Indija</li></ul>
  </div>
- <figure>{pic('hero','Beyond organski psilijum u ljuspicama, čaša vode sa psilijumom i drvena kašika sa ljuspicama',"(max-width: 880px) 92vw, 560px",600,1200,1200,1000,eager=True)}</figure>
+ </div>
 </div></section>
 
 <section id="o-psilijumu"><div class="wrap">
@@ -410,7 +419,7 @@ def index():
   <p>Ovsene pahuljice, semenke i četiri kašike psilijuma – i hleb koji se ne mrvi. Pogledajte kako ga Beyond pravi korak po korak, a ceo recept je <a href="recepti/hleb-bez-brasna-sa-psilijumom/">ovde</a>.</p>
  </div>
  <div>
-  <div class="video" id="vwrap">{pic('cover-hleb','Video-recept: hleb bez brašna sa psilijumom',"(max-width: 880px) 92vw, 560px",600,1200,1200,800)}<button type="button" id="vbtn" aria-label="Pusti video-recept"><span><i></i>Pusti video</span></button></div>
+  <div class="video" id="vwrap">{pic('foto-hleb','Video-recept: hleb bez brašna sa psilijumom',"(max-width: 880px) 92vw, 560px",600,1200,1200,800)}<button type="button" id="vbtn" aria-label="Pusti video-recept"><span><i></i>Pusti video</span></button></div>
   <p class="vnote">Video se učitava sa YouTube-a tek kada kliknete.</p>
  </div>
 </div></section>

@@ -67,6 +67,13 @@ section{padding:84px 0}
 .badges li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600;color:var(--green-d)}
 .badges b{color:var(--green)}
 .hero figure{margin:0;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(70,55,25,.45)}
+.hero-photo{position:relative;padding:0;min-height:clamp(560px,50vw,760px);display:flex;align-items:center;overflow:hidden;background:#f3efe7}
+.hero-photo .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.hero-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(250,247,240,.94) 0%,rgba(250,247,240,.82) 34%,rgba(250,247,240,.25) 52%,rgba(250,247,240,0) 62%)}
+.hero-photo .wrap{position:relative;z-index:2;display:block;width:100%}
+.htxt{max-width:540px;padding:40px 0}
+.hero-photo .badges li{background:rgba(255,255,255,.9)}
+@media (max-width:880px){.hero.hero-photo{display:block;min-height:0;padding:0}.hero-photo .hbg{position:relative;height:auto;aspect-ratio:16/10;object-position:78% 50%}.hero-photo::before{display:none}.htxt{padding:26px 0 34px}}
 @media (max-width:880px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:30px}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 @media (max-width:880px){.grid2{grid-template-columns:1fr;gap:28px}section{padding:64px 0}}
@@ -197,10 +204,10 @@ footer a{color:var(--green-d)}
  </div>
 </div>
 <h2 style="font-size:1.8rem">Još recepata sa psilijumom</h2>
-<div class="recipes" style="margin-bottom:60px"><a class="rc" href="../../recepti/hleb-bez-brasna-sa-psilijumom/"><img src="../../img/cover-hleb-1200.webp" srcset="../../img/cover-hleb-600.webp 600w, ../../img/cover-hleb-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 280px" width="1200" height="800" alt="Hleb bez brašna sa psilijumom" loading="lazy" decoding="async"><div><h3>Hleb bez brašna sa psilijumom</h3><div class="tags"><span>bez brašna</span><span>bez kvasca</span><span>vlakna</span></div></div></a><a class="rc" href="../../recepti/keto-lepinje-sa-psilijumom/"><img src="../../img/cover-lepinje-1200.webp" srcset="../../img/cover-lepinje-600.webp 600w, ../../img/cover-lepinje-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 280px" width="1200" height="800" alt="Keto lepinje sa psilijumom" loading="lazy" decoding="async"><div><h3>Keto lepinje sa psilijumom</h3><div class="tags"><span>keto</span><span>bez glutena</span><span>bez kvasca</span></div></div></a><a class="rc" href="../../recepti/bezglutenske-palacinke-sa-psilijumom/"><img src="../../img/cover-palacinke-1200.webp" srcset="../../img/cover-palacinke-600.webp 600w, ../../img/cover-palacinke-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 280px" width="1200" height="800" alt="Bezglutenske palačinke sa psilijumom" loading="lazy" decoding="async"><div><h3>Bezglutenske palačinke sa psilijumom</h3><div class="tags"><span>bez glutena</span><span>desert</span><span>porodično</span></div></div></a></div>
+<div class="recipes" style="margin-bottom:60px"><a class="rc" href="../../recepti/hleb-bez-brasna-sa-psilijumom/"><img src="../../img/foto-hleb-1200.webp" srcset="../../img/foto-hleb-600.webp 600w, ../../img/foto-hleb-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 280px" width="1200" height="800" alt="Hleb bez brašna sa psilijumom" loading="lazy" decoding="async"><div><h3>Hleb bez brašna sa psilijumom</h3><div class="tags"><span>bez brašna</span><span>bez kvasca</span><span>vlakna</span></div></div></a><a class="rc" href="../../recepti/keto-lepinje-sa-psilijumom/"><img src="../../img/cover-lepinje-1200.webp" srcset="../../img/cover-lepinje-600.webp 600w, ../../img/cover-lepinje-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 280px" width="1200" height="800" alt="Keto lepinje sa psilijumom" loading="lazy" decoding="async"><div><h3>Keto lepinje sa psilijumom</h3><div class="tags"><span>keto</span><span>bez glutena</span><span>bez kvasca</span></div></div></a><a class="rc" href="../../recepti/bezglutenske-palacinke-sa-psilijumom/"><img src="../../img/cover-palacinke-1200.webp" srcset="../../img/cover-palacinke-600.webp 600w, ../../img/cover-palacinke-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 280px" width="1200" height="800" alt="Bezglutenske palačinke sa psilijumom" loading="lazy" decoding="async"><div><h3>Bezglutenske palačinke sa psilijumom</h3><div class="tags"><span>bez glutena</span><span>desert</span><span>porodično</span></div></div></a></div>
 </main><footer><div class="wrap">
  <p><b>Psilijum.rs</b> – sve o psilijumu, vlaknima i receptima. Proizvod: Beyond organski psilijum (ljuspice), poreklom iz Indije. Kupovina na <a href="https://beyond.rs/" rel="noopener">beyond.rs</a>.</p>
- <p>Informacije na sajtu su opšteg karaktera i ne zamenjuju savet lekara ili nutricioniste. Ilustracije: Psilijum.rs. Fotografija pakovanja: Beyond.</p>
+ <p>Informacije na sajtu su opšteg karaktera i ne zamenjuju savet lekara ili nutricioniste. Fotografije na naslovnoj i u receptu za hleb su AI ilustracije za demo; ostale ilustracije: Psilijum.rs. Fotografija pakovanja: Beyond.</p>
  <p>© 2026 Psilijum.rs · demo verzija</p>
 </div></footer>
 <script>document.querySelectorAll('.mob nav a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});
