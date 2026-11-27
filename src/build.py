@@ -117,6 +117,7 @@ section{padding:84px 0}
 .hero figure{margin:0;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(70,55,25,.45)}
 .hero-photo{position:relative;padding:0;min-height:clamp(560px,50vw,760px);display:flex;align-items:center;overflow:hidden;background:#f3efe7}
 .hero-photo .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+@media (min-width:881px){.hero-photo{background:linear-gradient(180deg,#ede6dc,#e9e3dc)}.hero-photo .hbg{inset:auto 0 0 auto;height:80%;width:auto;max-width:none;aspect-ratio:1672/941;object-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,transparent 0,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,transparent 0,#000 16%);mask-composite:intersect}}
 .hero-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(250,247,240,.94) 0%,rgba(250,247,240,.82) 34%,rgba(250,247,240,.25) 52%,rgba(250,247,240,0) 62%)}
 .hero-photo .wrap{position:relative;z-index:2;display:block;width:100%}
 .htxt{max-width:540px;padding:40px 0}
